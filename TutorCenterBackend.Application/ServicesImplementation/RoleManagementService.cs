@@ -8,21 +8,14 @@ using TutorCenterBackend.Domain.Interfaces;
 
 namespace TutorCenterBackend.Application.ServicesImplementation;
 
-public class RoleManagementService : IRoleManagementService
+public class RoleManagementService(
+    IRoleRepository roleRepository,
+    IMemoryCache cache,
+    IMapper mapper) : IRoleManagementService
 {
-    private readonly IRoleRepository _roleRepository;
-    private readonly IMemoryCache _cache;
-    private readonly IMapper _mapper;
-
-    public RoleManagementService(
-        IRoleRepository roleRepository,
-        IMemoryCache cache,
-        IMapper mapper)
-    {
-        _roleRepository = roleRepository;
-        _cache = cache;
-        _mapper = mapper;
-    }
+    private readonly IRoleRepository _roleRepository = roleRepository;
+    private readonly IMemoryCache _cache = cache;
+    private readonly IMapper _mapper = mapper;
 
     public async Task<IEnumerable<RoleResponseDto>> GetAllRolesAsync()
     {

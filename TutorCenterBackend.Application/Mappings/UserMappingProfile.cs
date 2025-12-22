@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using TutorCenterBackend.Application.DTOs.Profile.Responses;
+using TutorCenterBackend.Application.Interfaces;
 using TutorCenterBackend.Domain.Entities;
 
 namespace TutorCenterBackend.Application.Mappings
@@ -15,6 +16,7 @@ namespace TutorCenterBackend.Application.Mappings
                 .ForMember(dest => dest.PhoneNumber, opt => opt.MapFrom(src => src.PhoneNumber))
                 .ForMember(dest => dest.RoleId, opt => opt.MapFrom(src => src.RoleId))
                 .ForMember(dest => dest.AvatarMediaId, opt => opt.MapFrom(src => src.AvatarMediaId))
+                .ForMember(dest => dest.AvatarUrl, opt => opt.Ignore()) // Will be set by service using IStorageService
                 .ForMember(dest => dest.IsActive, opt => opt.MapFrom(src => src.IsActive))
                 .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.CreatedAt))
                 .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(src => src.UpdatedAt));

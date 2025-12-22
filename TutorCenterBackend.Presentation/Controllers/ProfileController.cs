@@ -8,14 +8,9 @@ namespace TutorCenterBackend.Presentation.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProfileController : ControllerBase
+    public class ProfileController(IProfileService service) : ControllerBase
     {
-        private readonly IProfileService _service;
-
-        public ProfileController(IProfileService service)
-        {
-            _service = service;
-        }
+        private readonly IProfileService _service = service;
 
         [HttpGet]
         public async Task<IActionResult> GetProfile()

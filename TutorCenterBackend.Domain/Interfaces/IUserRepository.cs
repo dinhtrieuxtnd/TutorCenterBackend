@@ -1,4 +1,5 @@
-﻿using TutorCenterBackend.Domain.Entities;
+﻿using TutorCenterBackend.Domain.Constants;
+using TutorCenterBackend.Domain.Entities;
 
 namespace TutorCenterBackend.Domain.Interfaces
 {
@@ -11,5 +12,14 @@ namespace TutorCenterBackend.Domain.Interfaces
         Task CreateUserAsync (User user, CancellationToken ct = default);
         Task<User?> FindByIdAsync(int userId, CancellationToken ct = default);
         Task<User> UpdateUserAsync(User user, CancellationToken ct = default);
+        Task<(IEnumerable<User> Users, int Total)> GetUsersPaginatedAsync(
+            BaseRoleEnum role,
+            bool isActive,
+            int page,
+            int limit,
+            UserSortByEnum sortBy,
+            EnumOrder order,
+            string? search = null,
+            CancellationToken ct = default);
     }
 }

@@ -9,18 +9,12 @@ namespace TutorCenterBackend.Presentation.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class PermissionsController : ControllerBase
+public class PermissionsController(
+    IPermissionManagementService permissionService,
+    ILogger<PermissionsController> logger) : ControllerBase
 {
-    private readonly IPermissionManagementService _permissionService;
-    private readonly ILogger<PermissionsController> _logger;
-
-    public PermissionsController(
-        IPermissionManagementService permissionService,
-        ILogger<PermissionsController> logger)
-    {
-        _permissionService = permissionService;
-        _logger = logger;
-    }
+    private readonly IPermissionManagementService _permissionService = permissionService;
+    private readonly ILogger<PermissionsController> _logger = logger;
 
     /// <summary>
     /// Get all permissions (Admin only)

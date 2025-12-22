@@ -8,8 +8,7 @@ GO
 INSERT INTO Roles (RoleName, Description, CreatedAt, UpdatedAt) VALUES
 ('Admin', 'System Administrator with full access', GETDATE(), GETDATE()),
 ('Tutor', 'Teacher who can manage classrooms and lessons', GETDATE(), GETDATE()),
-('Student', 'Student who can attend classes and do assignments', GETDATE(), GETDATE()),
-('Parent', 'Parent who can view student progress', GETDATE(), GETDATE());
+('Student', 'Student who can attend classes and do assignments', GETDATE(), GETDATE());
 GO
 
 -- Insert Permissions
@@ -26,6 +25,21 @@ INSERT INTO Permissions (PermissionName, Path, Method, Module, CreatedAt, Update
 ('classroom.edit', '/api/classrooms/{id}', 'PUT', 'Classroom Management', GETDATE(), GETDATE()),
 ('classroom.delete', '/api/classrooms/{id}', 'DELETE', 'Classroom Management', GETDATE(), GETDATE()),
 ('classroom.manage_students', '/api/classrooms/{id}/students', 'POST', 'Classroom Management', GETDATE(), GETDATE()),
+('classroom.view-enrollments', '/api/classrooms/my-enrollments', 'GET', 'Classroom Management', GETDATE(), GETDATE()),
+('classroom.archive', '/api/classrooms/{id}/archive-status', 'PATCH', 'Classroom Management', GETDATE(), GETDATE()),
+('classroom.restore', '/api/classrooms/{id}/restore', 'PATCH', 'Classroom Management', GETDATE(), GETDATE()),
+('classroom.view-deleted', '/api/classrooms/deleted-list', 'GET', 'Classroom Management', GETDATE(), GETDATE()),
+
+
+-- Join Request permissions
+('joinrequest.create', '/api/join-requests', 'POST', 'Join Request Management', GETDATE(), GETDATE()),
+('joinrequest.view', '/api/join-requests', 'GET', 'Join Request Management', GETDATE(), GETDATE()),
+('joinrequest.handle', '/api/join-requests/{id}/approve', 'PATCH', 'Join Request Management', GETDATE(), GETDATE()),
+('joinrequest.view-own', '/api/join-requests/my-requests', 'GET', 'Join Request Management', GETDATE(), GETDATE()),
+
+-- Classroom Student permissions
+('classroomstudent.view', '/api/classroom-students/{classroomId}/students', 'GET', 'Classroom Student Management', GETDATE(), GETDATE()),
+('classroomstudent.delete', '/api/classroom-students/{classroomId}/students/{studentId}', 'DELETE', 'Classroom Student Management', GETDATE(), GETDATE()),
 
 -- Lesson permissions
 ('lesson.view', '/api/lessons', 'GET', 'Lesson Management', GETDATE(), GETDATE()),
@@ -96,9 +110,13 @@ WHERE r.RoleName = 'Tutor'
 AND p.PermissionName IN (
     -- Classroom management
     'classroom.view',
-    'classroom.create',
-    'classroom.edit',
     'classroom.manage_students',
+    -- Join Request management
+    'joinrequest.view',
+    'joinrequest.handle',
+    -- Classroom Student management
+    'classroomstudent.view',
+    'classroomstudent.delete',
     -- Lesson management
     'lesson.view',
     'lesson.create',
@@ -139,6 +157,10 @@ CROSS JOIN Permissions p
 WHERE r.RoleName = 'Student'
 AND p.PermissionName IN (
     'classroom.view',
+    'classroom.view-enrollments',
+    'joinrequest.create',
+    'joinrequest.view-own',
+    'classroomstudent.view',
     'lesson.view',
     'exercise.view',
     'quiz.view',
@@ -147,99 +169,6 @@ AND p.PermissionName IN (
     'report.create'
 );
 GO
-
--- Parent: Can view student progress
-INSERT INTO RolePermissions (RoleId, PermissionId)
-SELECT r.RoleId, p.PermissionId
-FROM Roles r
-CROSS JOIN Permissions p
-WHERE r.RoleName = 'Parent'
-AND p.PermissionName IN (
-    'classroom.view',
-    'lesson.view',
-    'exercise.view',
-    'quiz.view',
-    'lecture.view',
-    'payment.view'
-);
-GO
-
--- =========================================
--- CREATE TEST USERS (Optional)
--- =========================================
-
--- Admin User
-INSERT INTO Users (Email, PasswordHash, FullName, PhoneNumber, RoleId, IsActive, CreatedAt)
-SELECT 
-    'admin@tutorcenter.com',
-    '$2a$11$hashed_password_here', -- You need to hash this
-    'System Administrator',
-    '0123456789',
-    RoleId,
-    1,
-    GETDATE()
-FROM Roles WHERE RoleName = 'Admin';
-GO
-
--- Tutor User
-INSERT INTO Users (Email, PasswordHash, FullName, PhoneNumber, RoleId, IsActive, CreatedAt)
-SELECT 
-    'tutor@tutorcenter.com',
-    '$2a$11$hashed_password_here',
-    'John Tutor',
-    '0987654321',
-    RoleId,
-    1,
-    GETDATE()
-FROM Roles WHERE RoleName = 'Tutor';
-GO
-
--- Student User
-INSERT INTO Users (Email, PasswordHash, FullName, PhoneNumber, RoleId, IsActive, CreatedAt)
-SELECT 
-    'student@tutorcenter.com',
-    '$2a$11$hashed_password_here',
-    'Jane Student',
-    '0111222333',
-    RoleId,
-    1,
-    GETDATE()
-FROM Roles WHERE RoleName = 'Student';
-GO
-
--- =========================================
--- VERIFY DATA
--- =========================================
-
--- Check roles
-SELECT * FROM Roles;
-
--- Check permissions count
-SELECT Module, COUNT(*) as PermissionCount
-FROM Permissions
-GROUP BY Module
-ORDER BY Module;
-
--- Check role-permission assignments
-SELECT 
-    r.RoleName,
-    COUNT(rp.PermissionId) as PermissionCount
-FROM Roles r
-LEFT JOIN RolePermissions rp ON r.RoleId = rp.RoleId
-GROUP BY r.RoleName
-ORDER BY PermissionCount DESC;
-
--- Check specific role permissions
-SELECT 
-    r.RoleName,
-    p.PermissionName,
-    p.Path,
-    p.Module
-FROM Roles r
-INNER JOIN RolePermissions rp ON r.RoleId = rp.RoleId
-INNER JOIN Permissions p ON rp.PermissionId = p.PermissionId
-WHERE r.RoleName = 'Tutor'
-ORDER BY p.Module, p.PermissionName;
 
 PRINT 'Seed data completed successfully!';
 GO

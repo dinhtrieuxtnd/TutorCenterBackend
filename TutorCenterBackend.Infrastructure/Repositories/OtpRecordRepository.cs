@@ -5,14 +5,9 @@ using TutorCenterBackend.Infrastructure.DataAccess;
 
 namespace TutorCenterBackend.Infrastructure.Repositories
 {
-    public class OtpRecordRepository : IOtpRecordRepository
+    public class OtpRecordRepository(AppDbContext context) : IOtpRecordRepository
     {
-        private readonly AppDbContext _context;
-
-        public OtpRecordRepository(AppDbContext context)
-        {
-            _context = context;
-        }
+        private readonly AppDbContext _context = context;
 
         public async Task CreateOtpRecordAsync(OtpRecord otpRecord, CancellationToken ct = default)
         {

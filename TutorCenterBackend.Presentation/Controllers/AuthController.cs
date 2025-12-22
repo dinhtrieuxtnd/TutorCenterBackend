@@ -7,14 +7,9 @@ namespace TutorCenterBackend.Presentation.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AuthController : ControllerBase
+    public class AuthController(IAuthService service) : ControllerBase
     {
-        private readonly IAuthService _service;
-
-        public AuthController(IAuthService service)
-        {
-            _service = service;
-        }
+        private readonly IAuthService _service = service;
 
         [HttpPost("send-otp-register")]
         public async Task<IActionResult> SendOtpRegister([FromBody] SendOtpRegisterRequestDto dto, CancellationToken ct = default)

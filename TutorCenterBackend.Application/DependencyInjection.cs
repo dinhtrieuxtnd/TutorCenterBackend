@@ -22,7 +22,18 @@ namespace TutorCenterBackend.Application
             services.AddScoped<IPermissionService, PermissionService>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IProfileService, ProfileService>();
-
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IClassroomService, ClassroomService>();
+            services.AddScoped<IJoinRequestService, JoinRequestService>();
+            services.AddScoped<IClrStudentService, ClrStudentService>();
+            services.AddScoped<ILectureService, LectureService>();
+            services.AddScoped<IMediaService, MediaService>();
+            services.AddScoped<IExerciseService, ExerciseService>();
+            services.AddScoped<IQuizService, QuizService>();
+            services.AddScoped<IQuizSectionService, QuizSectionService>();
+            services.AddScoped<IQGroupService, QGroupService>();
+            services.AddScoped<IQuestionService, QuestionService>();
+            services.AddScoped<IOptionService, OptionService>();
             return services;
         }
     }

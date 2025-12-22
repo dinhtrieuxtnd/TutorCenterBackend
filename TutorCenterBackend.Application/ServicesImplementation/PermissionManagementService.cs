@@ -8,21 +8,14 @@ using TutorCenterBackend.Domain.Interfaces;
 
 namespace TutorCenterBackend.Application.ServicesImplementation;
 
-public class PermissionManagementService : IPermissionManagementService
+public class PermissionManagementService(
+    IPermissionRepository permissionRepository,
+    IMemoryCache cache,
+    IMapper mapper) : IPermissionManagementService
 {
-    private readonly IPermissionRepository _permissionRepository;
-    private readonly IMemoryCache _cache;
-    private readonly IMapper _mapper;
-
-    public PermissionManagementService(
-        IPermissionRepository permissionRepository,
-        IMemoryCache cache,
-        IMapper mapper)
-    {
-        _permissionRepository = permissionRepository;
-        _cache = cache;
-        _mapper = mapper;
-    }
+    private readonly IPermissionRepository _permissionRepository = permissionRepository;
+    private readonly IMemoryCache _cache = cache;
+    private readonly IMapper _mapper = mapper;
 
     public async Task<IEnumerable<PermissionResponseDto>> GetAllPermissionsAsync()
     {

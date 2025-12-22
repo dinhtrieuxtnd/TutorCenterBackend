@@ -4,17 +4,11 @@ using TutorCenterBackend.Domain.Interfaces;
 
 namespace TutorCenterBackend.Application.ServicesImplementation;
 
-public class PermissionService : IPermissionService
+public class PermissionService(IUserRepository userRepository, IMemoryCache cache) : IPermissionService
 {
-    private readonly IUserRepository _userRepository;
-    private readonly IMemoryCache _cache;
+    private readonly IUserRepository _userRepository = userRepository;
+    private readonly IMemoryCache _cache = cache;
     private readonly TimeSpan _cacheExpiration = TimeSpan.FromMinutes(15);
-
-    public PermissionService(IUserRepository userRepository, IMemoryCache cache)
-    {
-        _userRepository = userRepository;
-        _cache = cache;
-    }
 
     public async Task<bool> HasPermissionAsync(int userId, string permission)
     {

@@ -4,14 +4,9 @@ using TutorCenterBackend.Infrastructure.DataAccess;
 
 namespace TutorCenterBackend.Infrastructure.Repositories
 {
-    public class RefreshTokenRepository : IRefreshTokenRepository
+    public class RefreshTokenRepository(AppDbContext context) : IRefreshTokenRepository
     {
-        private readonly AppDbContext _context;
-
-        public RefreshTokenRepository(AppDbContext context)
-        {
-            _context = context;
-        }
+        private readonly AppDbContext _context = context;
 
         public Task CreateAsync(RefreshToken refreshToken, CancellationToken ct = default)
         {

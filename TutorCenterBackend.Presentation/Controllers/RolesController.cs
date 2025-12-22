@@ -9,18 +9,12 @@ namespace TutorCenterBackend.Presentation.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class RolesController : ControllerBase
+public class RolesController(
+    IRoleManagementService roleService,
+    ILogger<RolesController> logger) : ControllerBase
 {
-    private readonly IRoleManagementService _roleService;
-    private readonly ILogger<RolesController> _logger;
-
-    public RolesController(
-        IRoleManagementService roleService,
-        ILogger<RolesController> logger)
-    {
-        _roleService = roleService;
-        _logger = logger;
-    }
+    private readonly IRoleManagementService _roleService = roleService;
+    private readonly ILogger<RolesController> _logger = logger;
 
     /// <summary>
     /// Get all roles (Admin only)

@@ -340,7 +340,7 @@ CREATE TABLE QuestionGroups (
     QuestionGroupId INT IDENTITY(1,1) PRIMARY KEY,
     QuizId INT NOT NULL,
     SectionId INT NULL,
-    Title NVARCHAR(200) NULL,
+    Title NVARCHAR(200) NOT NULL,
     IntroText NVARCHAR(1000) NULL,
     OrderIndex INT NOT NULL DEFAULT 0,
     ShuffleInside BIT NOT NULL DEFAULT 0,

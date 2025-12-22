@@ -14,6 +14,8 @@
 
         public int? AvatarMediaId { get; set; }
 
+        public string? AvatarUrl { get; set; }
+
         public bool IsActive { get; set; }
 
         public DateTime CreatedAt { get; set; }

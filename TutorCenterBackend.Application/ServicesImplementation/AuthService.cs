@@ -8,40 +8,27 @@ using TutorCenterBackend.Domain.Interfaces;
 
 namespace TutorCenterBackend.Application.ServicesImplementation
 {
-    public class AuthService : IAuthService
+    public class AuthService(
+        IEmailService email,
+        IUserRepository userRepository,
+        IOtpRecordRepository otpRecordRepository,
+        IHashingService hashingService,
+        IRoleRepository roleRepository,
+        IJwtService jwtService,
+        IRefreshTokenRepository refreshTokenRepository,
+        IOptions<OtpSettings> otpSettings,
+        IOptions<JwtSettings> jwtSettings
+        ) : IAuthService
     {
-        private readonly IEmailService _email;
-        private readonly IUserRepository _userRepository;
-        private readonly IOtpRecordRepository _otpRecordRepository;
-        private readonly IHashingService _hashingService;
-        private readonly IRoleRepository _roleRepository;
-        private readonly IJwtService _jwtService;
-        private readonly IRefreshTokenRepository _refreshTokenRepository;
-        private readonly OtpSettings _otpSettings;
-        private readonly JwtSettings _jwtSettings;
-
-        public AuthService(
-            IEmailService email,
-            IUserRepository userRepository,
-            IOtpRecordRepository otpRecordRepository,
-            IHashingService hashingService,
-            IRoleRepository roleRepository,
-            IJwtService jwtService,
-            IRefreshTokenRepository refreshTokenRepository,
-            IOptions<OtpSettings> otpSettings,
-            IOptions<JwtSettings> jwtSettings
-        )
-        {
-            _email = email;
-            _userRepository = userRepository;
-            _otpRecordRepository = otpRecordRepository;
-            _hashingService = hashingService;
-            _roleRepository = roleRepository;
-            _jwtService = jwtService;
-            _refreshTokenRepository = refreshTokenRepository;
-            _otpSettings = otpSettings.Value;
-            _jwtSettings = jwtSettings.Value;
-        }
+        private readonly IEmailService _email = email;
+        private readonly IUserRepository _userRepository = userRepository;
+        private readonly IOtpRecordRepository _otpRecordRepository = otpRecordRepository;
+        private readonly IHashingService _hashingService = hashingService;
+        private readonly IRoleRepository _roleRepository = roleRepository;
+        private readonly IJwtService _jwtService = jwtService;
+        private readonly IRefreshTokenRepository _refreshTokenRepository = refreshTokenRepository;
+        private readonly OtpSettings _otpSettings = otpSettings.Value;
+        private readonly JwtSettings _jwtSettings = jwtSettings.Value;
 
         public async Task<string> SendOtpRegisterAsync(SendOtpRegisterRequestDto dto, CancellationToken ct = default)
         {
